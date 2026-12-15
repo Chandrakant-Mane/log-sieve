@@ -1,0 +1,39 @@
+{
+  "name": "log-sieve",
+  "version": "1.0.0",
+  "description": "Local-first deterministic PII and secret scrubber for debug logs, stack traces, and config dumps.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/cli/core/index.js",
+  "types": "./dist/cli/core/index.d.ts",
+  "bin": {
+    "log-sieve": "./dist/cli/cli/index.js"
+  },
+  "files": [
+    "dist/cli",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:cli && npm run build:web",
+    "build:cli": "tsc -p tsconfig.cli.json",
+    "build:web": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "pretest": "npm run build:cli",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.7"
+  }
+}
