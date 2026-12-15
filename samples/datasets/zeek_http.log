@@ -1,0 +1,12 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	http
+#open	2023-08-16-01-28-55
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	trans_depth	method	host	uri	referrer	version	user_agent	origin	request_body_len	response_body_len	status_code	status_msg	info_code	info_msg	tags	username	password	proxied	orig_fuids	orig_filenames	orig_mime_types	resp_fuids	resp_filenames	resp_mime_types
+#types	time	string	addr	port	addr	port	count	string	string	string	string	string	string	string	count	count	count	string	count	string	set[enum]	string	string	set[string]	vector[string]	vector[string]	vector[string]	vector[string]	vector[string]	vector[string]
+1692161644.001072	CX6po61SVaO8po0uh8	192.168.1.41	55213	10.0.5.13	80	1	-	-	-	-	1.0	-	-	0	248	200	OK	-	-	(empty)	-	-	-	-	-	-	FrbzTv4YFggdtCloDi	-	text/html
+1692161646.505934	CmEIco3PeaVm1LV64l	192.168.1.41	52887	10.0.5.13	80	1	-	-	-	-	1.0	-	-	0	335	404	File not found	-	-	(empty)	-	-	-	-	-	-	FAP2Mb4ef15vLkLkwa	-	text/html
+1692161648.308191	CwSLisOv4lXMZlXd3	192.168.1.41	51126	10.0.5.13	80	1	-	-	-	-	1.0	-	-	0	7168	200	OK	-	-	(empty)	-	-	-	-	-	-	FmHWcO2PF9wbqM6cil	-	application/x-dosexec
+#close	2023-08-16-01-28-55
