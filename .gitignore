@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+tmp-test/
+*.local
+*.tmp
+.DS_Store
+Thumbs.db
