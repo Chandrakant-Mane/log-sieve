@@ -1,54 +1,74 @@
 # log-sieve
 
-**Local-first secret and PII scrubber for debug logs, stack traces, and config dumps.**
+**Scrub secrets out of debug logs, stack traces, and configs—without blinding the clues you need to fix the bug.**
 
 Live Web Playground: [https://chandrakant-mane.github.io/log-sieve/](https://chandrakant-mane.github.io/log-sieve/)
 
 ---
 
-## The Problem
+## 11:40 p.m., a Broken Build, and One Dangerous `Ctrl+V`
 
-Developers paste application logs, crash traces, HTTP captures, `.env` snippets, and JSON payloads into GitHub issues, Discord help channels, Slack threads, and AI assistants every day. Doing this safely by hand creates three recurring headaches:
+Picture this: it's 11:40 p.m., your API just threw a `502` in production, and the teammate helping you in Discord says, *"Paste the stack trace here."*
 
-1. **Accidental credential leaks:** Raw debug traces often carry Bearer JWTs, `Authorization` headers, cookies, database URLs with embedded passwords (`postgres://user:pass@host/db`), cloud API keys, private key blocks, internal IPs, and user emails.
-2. **Slow, error-prone manual editing:** Scanning hundreds of lines of stack traces or JSON payloads by eye before opening a bug report is tedious and easy to mess up under deadline pressure.
-3. **Broken debugging context when masking with `***`:** Replacing every sensitive field with generic asterisks destroys correlation. If three failed requests came from the same internal IP or reused the same expired token, replacing all of them with `***` hides the root cause from anyone helping you debug.
+You copy 300 lines of logs and hover over `Ctrl+V`. Halfway down sits a PostgreSQL password, a Bearer JWT, a session cookie, and two internal server IPs. So you open a scratch editor and start hunting line by line—squinting at dense monospace text, worrying you missed a token on line 184.
+
+Eventually you lose patience and run Find-and-Replace with `***`. Seconds later your teammate replies: *"Wait—did all three failed requests hit the same host, or three different ones?"*
+
+By replacing everything with `***`, you hid the secrets—and wiped out the exact correlation needed to solve the bug.
 
 ---
 
-## Our Solution & How It Works
+## Enter `log-sieve`
 
-`log-sieve` solves both safety and readability with a single **zero-dependency TypeScript scrubbing engine** shared identically by the browser playground and the Node.js CLI. Everything runs **100% locally** on your machine—nothing is ever uploaded to an external server.
+`log-sieve` closes that gap. Instead of forcing you to redact logs by hand or scrub them blind with `***`, it replaces every unique secret with a **consistent, numbered placeholder**:
 
-### 1. Priority-Ordered Multi-Layer Detection
-Detectors run in strict priority order so broader or nested credentials are captured as a single clean unit instead of getting half-mangled by narrower rules:
+```text
+# Raw log
+2026-12-14T21:14:09Z WARN  AuthFilter - Failed request from 10.24.18.14
+Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
+2026-12-14T21:14:10Z ERROR OrderController - Host 10.24.18.9 failed (retry from 10.24.18.14)
 
-1. **Private key blocks** — Multi-line PEM, RSA, EC, OpenSSH, and PGP private key blocks
-2. **Database & broker URIs** — `postgres://`, `postgresql://`, `mysql://`, `mongodb://`, `mongodb+srv://`, `redis://`, `amqp://`, `mssql://`, and `jdbc:` connection strings with embedded credentials
-3. **Auth headers & `.har` pairs** — `Authorization` (`Bearer`, `Basic`, `Token`, `Digest`), `X-API-Key`, `X-Auth-Token`, `Cookie` / `Set-Cookie`, including `{ "name", "value" }` header arrays inside browser `.har` captures
+# Scrubbed with log-sieve
+2026-12-14T21:14:09Z WARN  AuthFilter - Failed request from [IP_1]
+Authorization: [AUTH_HEADER_1]
+2026-12-14T21:14:10Z ERROR OrderController - Host [IP_2] failed (retry from [IP_1])
+```
+
+`10.24.18.14` becomes `[IP_1]` everywhere it appears; `10.24.18.9` becomes `[IP_2]`. Anyone reading the log still sees which calls shared a host or token, while zero raw credentials ever leave your machine.
+
+Both the **browser playground** and the **CLI** run the exact same zero-dependency TypeScript engine offline—nothing is uploaded to any server.
+
+---
+
+## How It Protects Logs Without Breaking Stack Traces
+
+Real crash dumps are messy. A database URL contains an IP and a password inside the same string; a Java stack trace looks suspiciously random to naive token scanners. `log-sieve` handles this in four deliberate layers:
+
+### 1. Order Matters (No Half-Mangled Secrets)
+Rules run in strict priority order so broader containers are captured cleanly before inner patterns fire:
+1. **Private key blocks** — Multi-line PEM, RSA, EC, OpenSSH, and PGP key blocks
+2. **Database & broker URIs** — `postgres://`, `postgresql://`, `mysql://`, `mongodb://`, `mongodb+srv://`, `redis://`, `amqp://`, `mssql://`, and `jdbc:` links with embedded credentials
+3. **Auth headers & `.har` pairs** — `Authorization` (`Bearer`, `Basic`, `Token`, `Digest`), `X-API-Key`, `X-Auth-Token`, `Cookie` / `Set-Cookie`, including `{ "name", "value" }` header objects inside browser `.har` captures
 4. **JSON Web Tokens (`jwt`)** — Base64url `header.payload.signature` tokens
 5. **Provider API keys (`api_key`)** — AWS (`AKIA...`, `ASIA...`), GitHub (`ghp_...`, `github_pat_...`), GitLab, Stripe, OpenAI/Anthropic, Slack (`xoxb-...`), Google (`AIza...`), Hugging Face, npm, PyPI, and SendGrid
-6. **URL query secrets (`url_param`)** — Sensitive query parameters (`?token=`, `?code=`, `?api_key=`, `?X-Amz-Signature=`) while keeping benign query flags and URL paths readable
-7. **Key-value secrets (`kv_secret`)** — Key-preserving masking across `.env`, JSON, YAML, logfmt, and escaped JSON (`\"clientSecret\":\"...\"`), leaving the key name intact (`DB_PASSWORD=[SECRET_1]`)
+6. **URL query secrets (`url_param`)** — Sensitive query values (`?token=`, `?code=`, `?api_key=`, `?X-Amz-Signature=`) while keeping benign query parameters intact
+7. **Key-value secrets (`kv_secret`)** — Key-preserving masking across `.env`, JSON, YAML, logfmt, and escaped JSON (`\"clientSecret\":\"...\"`), keeping the key readable (`DB_PASSWORD=[SECRET_1]`)
 8. **Email addresses (`email`)** — User and service email addresses
-9. **IP addresses (`ip`)** — IPv4 and validated IPv6 addresses (with optional `--keep-localhost` and `--keep-ips`)
-10. **Shannon entropy scanner (`high_entropy`)** — Flags unnamed high-randomness tokens (`>= 4.3` bits/char by default, or `>= 3.8` with `--strict`)
+9. **IP addresses (`ip`)** — IPv4 and validated IPv6 addresses (with `--keep-localhost` and `--keep-ips` options)
+10. **Shannon entropy scanner (`high_entropy`)** — Catches unnamed random strings (`>= 4.3` bits/char default, or `>= 3.8` with `--strict`)
 
-### 2. False-Positive Guardrails
-Aggressive secret scanners often ruin stack traces by redacting harmless developer text. `log-sieve` explicitly protects:
-- Java/JVM dotted package names and stack frames (such as `com.example.service.OrderController.dispatchWebhook(OrderController.java:142)`)
-- File paths, exception class names, UUIDs, ISO-8601 timestamps, credential-free URLs, lowercase snake/kebab identifiers, and SHA digests
+### 2. Guardrails That Respect Developer Code
+To keep crash traces useful, the scanner explicitly ignores Java/JVM dotted package names and stack frames (like `com.example.service.OrderController.dispatchWebhook(OrderController.java:142)`), file paths, exception classes, UUIDs, ISO-8601 timestamps, credential-free URLs, lowercase snake/kebab identifiers, and SHA digests.
 
-### 3. Deterministic Placeholders Instead of `***`
-Each unique secret within a run maps to a consistent numbered tag (`[DB_URI_1]`, `[JWT_1]`, `[IP_1]`, `[SECRET_1]`). If `10.24.18.9` appears on lines 3, 5, and 14, all three become `[IP_1]`, while `10.24.18.14` becomes `[IP_2]`.
+### 3. Live Review Before You Copy
+In the browser app, every caught value appears in the **Review** sidebar—masked by default, with a local **Peek** toggle to inspect safely. Spot a false positive? Uncheck it once and the cleaned output restores it immediately. Ready to share? Click **Copy Markdown** to wrap the scrubbed log in a fenced block with a short summary footer for GitHub issues or Discord.
 
-### 4. Interactive Browser Studio & Zero-Leak Reporting
-- **Browser Playground (`src/web/`):** Paste logs or drop `.log`, `.txt`, `.json`, `.csv`, `.env`, or `.har` files, toggle rules, and inspect every flagged item in the **Review** sidebar. You can **uncheck any false positive** to restore its original text live before copying, toggle **Peek** locally, or click **Copy Markdown** for formatted GitHub/Discord bug reports.
-- **Pipe-Safe CLI (`src/cli/`):** Reads files or `stdin`, writes audit summaries to `stderr` so `stdout` stays pipe-safe, supports `--json`, `--ignore`, and `--check` (exits with code `2` when secrets are detected for CI/pre-commit use). Audit reports never store or print raw secret values.
+### 4. Pipe-Safe Audit Reports
+Whether in the browser or terminal, audit summaries record only counts, categories, and line numbers—never the raw secret values themselves.
 
 ---
 
-## Quick Start
+## Try It Locally
 
 Requires **Node.js 20+** (tested on Node 22).
 
@@ -58,33 +78,35 @@ npm run build
 npm test
 ```
 
-### Run the Web Playground Locally
+### Launch the Web Playground
 
 ```bash
-npm run dev       # Development server (hot reload)
+npm run dev       # Local dev server with hot reload
 npm run preview   # Production static build preview (dist/web)
 ```
 
+Try the built-in samples (**Spring Boot**, **Node API**, **.env Config**, **HTTP Trace (HAR)**) or drag and drop your own `.log`, `.txt`, `.json`, `.csv`, `.env`, or `.har` file.
+
 ---
 
-## CLI Usage
+## Use It From the Terminal
 
 Run directly from `dist/cli/cli/index.js` or link globally with `npm link`:
 
 ```bash
-# Pipe logs from stdin (audit summary prints to stderr)
+# Pipe from stdin (audit summary goes to stderr so stdout stays clean)
 cat samples/spring-boot-crash.log | node dist/cli/cli/index.js --report
 
-# Scrub a file to an output file while keeping localhost IPs
+# Scrub a file while preserving localhost addresses
 node dist/cli/cli/index.js samples/node-api-error.log --out clean.log --keep-localhost
 
-# Strict entropy scan with JSON output
+# Tighter entropy scan with JSON output
 node dist/cli/cli/index.js samples/production.env.example --strict --json
 
-# Allowlist known safe tokens or IPs
+# Skip known safe values
 node dist/cli/cli/index.js app.log --ignore 10.0.0.1,staging-host
 
-# CI / pre-commit check (exits with code 2 if secrets are found)
+# CI or pre-commit gate (exits with code 2 if secrets are detected)
 node dist/cli/cli/index.js app.log --check --report
 ```
 
@@ -108,19 +130,21 @@ node dist/cli/cli/index.js app.log --check --report
 
 ---
 
-## Real-World Dataset Samples (`samples/datasets/`)
+## Battle-Tested on Real Security Logs (`samples/datasets/`)
 
-To test beyond synthetic logs, [samples/datasets/](samples/datasets/README.md) includes five real-world security and cloud log samples (full small files plus 100-line slices from larger Kaggle/public security datasets so the repo stays lightweight):
+Clean synthetic samples are easy. Real cloud, firewall, and S3 logs throw UUIDs, Boto3 user agents, Request IDs, nested JSON, and temporary AWS credentials at the scanner all at once.
 
-| Sample File | Format | Lines | Verified Redactions | What It Tests |
+[samples/datasets/](samples/datasets/README.md) includes five real-world log samples (small full files plus 100-line slices from larger Kaggle/public security datasets):
+
+| Sample File | Format | Lines | Observed Output | What It Verifies |
 | :--- | :--- | ---: | :--- | :--- |
-| [AWS_S3_HoneyBucketLogs.csv](samples/datasets/AWS_S3_HoneyBucketLogs.csv) | CSV | 302 | `302` (`225` unique) | S3 access IPs scrubbed while preserving Request IDs, UUIDs, timestamps, and Boto3 user agents |
-| [ec2_proxy_s3_exfiltration.json](samples/datasets/ec2_proxy_s3_exfiltration.json) | NDJSON | 103 | `236` (`20` unique) | `103` AWS `ASIA...` temporary access keys, `98` IPs, and `35` `NextToken` strings |
-| [zeek_http.log](samples/datasets/zeek_http.log) | TSV | 12 | `6` (`2` unique) | Tab-separated Zeek network/HTTP logs |
-| [ait_ads_shaw_aminer_100.json](samples/datasets/ait_ads_shaw_aminer_100.json) | NDJSON | 100 | `178` (`24` unique) | Nested JSON alert logs (`170` IPs, `1` email, `7` high-entropy strings) |
-| [witfoo_syslog_100.log](samples/datasets/witfoo_syslog_100.log) | Syslog | 100 | `300` (`206` unique) | Cisco ASA firewall syslog (`src:ip/port dst:ip/port`) |
+| [AWS_S3_HoneyBucketLogs.csv](samples/datasets/AWS_S3_HoneyBucketLogs.csv) | CSV | 302 | `302` redactions (`225` unique) | Scrubs S3 caller IPs while keeping Request IDs, UUIDs, timestamps, and Boto3 strings intact |
+| [ec2_proxy_s3_exfiltration.json](samples/datasets/ec2_proxy_s3_exfiltration.json) | NDJSON | 103 | `236` redactions (`20` unique) | Catches `103` AWS `ASIA...` temporary access keys, `98` IPs, and `35` `NextToken` strings |
+| [zeek_http.log](samples/datasets/zeek_http.log) | TSV | 12 | `6` redactions (`2` unique) | Handles tab-separated Zeek HTTP connection logs |
+| [ait_ads_shaw_aminer_100.json](samples/datasets/ait_ads_shaw_aminer_100.json) | NDJSON | 100 | `178` redactions (`24` unique) | Scans nested JSON alert records (`170` IPs, `1` email, `7` high-entropy tokens) |
+| [witfoo_syslog_100.log](samples/datasets/witfoo_syslog_100.log) | Syslog | 100 | `300` redactions (`206` unique) | Parses Cisco ASA `src:ip/port dst:ip/port` firewall lines |
 
-You can test any of them immediately in the CLI or drag-and-drop them into the live web playground:
+Run them yourself in one command:
 
 ```bash
 node dist/cli/cli/index.js samples/datasets/ec2_proxy_s3_exfiltration.json --report
@@ -130,7 +154,7 @@ node dist/cli/cli/index.js samples/datasets/ait_ads_shaw_aminer_100.json --repor
 
 ---
 
-## Project Structure & Tests
+## Project Structure & Verification
 
 ```text
 src/
@@ -141,7 +165,7 @@ samples/         # Synthetic crash logs, .env, .har, and real security dataset s
 tests/           # Vitest unit, dataset, and CLI tests
 ```
 
-Run the full check suite:
+Run the full verification suite:
 
 ```bash
 npm run typecheck
