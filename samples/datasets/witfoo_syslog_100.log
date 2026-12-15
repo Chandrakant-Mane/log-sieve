@@ -1,0 +1,100 @@
+﻿<164>Feb 10 2023 03:28:21: %ASA-4-106023: Deny tcp src outside:200.252.144.55/40666 dst dmz-1:177.123.185.94/3870 by access-group "outside_access_in" [0x0, 0x0]
+<164>Feb 10 2023 03:28:21: %ASA-4-106023: Deny tcp src outside:176.248.189.245/40666 dst dmz-1:52.59.46.193/3870 by access-group "outside_access_in" [0x0, 0x0]
+<164>Feb 10 2023 03:28:10: %ASA-4-106023: Deny udp src outside:252.245.129.15/54622 dst dmz-1:207.130.83.24/3478 by access-group "outside_access_in" [0x0, 0x0]
+<164>Feb 10 2023 03:28:10: %ASA-4-106023: Deny udp src outside:57.186.181.7/54622 dst dmz-1:227.0.57.135/3478 by access-group "outside_access_in" [0x0, 0x0]
+<164>Feb 10 2023 03:28:21: %ASA-4-106023: Deny tcp src outside:228.165.226.37/40666 dst dmz-1:154.20.142.128/3870 by access-group "outside_access_in" [0x0, 0x0]
+<164>Feb 10 2023 03:28:21: %ASA-4-106023: Deny tcp src outside:127.70.122.244/40666 dst dmz-1:250.189.197.71/3870 by access-group "outside_access_in" [0x0, 0x0]
+<164>Feb 10 2023 03:28:29: %ASA-4-106023: Deny tcp src outside:220.203.181.57/43395 dst dmz-1:160.129.44.68/52143 by access-group "outside_access_in" [0x0, 0x0]
+<164>Feb 10 2023 03:28:29: %ASA-4-106023: Deny tcp src outside:66.103.243.133/43395 dst dmz-1:171.5.38.74/52143 by access-group "outside_access_in" [0x0, 0x0]
+<134>Original Address=192.168.2.253 1 1655996328.567132511 NORDC_MX400_1 flows src=218.194.30.114 dst=46.108.90.31 protocol=tcp sport=13645 dport=25 pattern: 1 dst 46.108.90.31
+<134>Original Address=192.168.2.253 1 1655996328.567132511 NORDC_MX400_1 flows src=130.93.23.60 dst=50.223.52.13 protocol=tcp sport=13645 dport=25 pattern: 1 dst 50.223.52.13
+<134>Original Address=192.168.2.253 1 1655996327.935037221 NORDC_MX400_1 flows src=115.241.14.64 dst=49.201.238.56 protocol=tcp sport=61782 dport=80 pattern: 1 dst 49.201.238.56
+<134>Original Address=192.168.2.253 1 1655996327.935037221 NORDC_MX400_1 flows src=157.62.166.0 dst=250.8.90.121 protocol=tcp sport=61782 dport=80 pattern: 1 dst 250.8.90.121
+<134>Original Address=192.168.2.253 1 1655996328.152665571 NORDC_MX400_1 flows src=56.62.145.28 dst=183.83.11.119 protocol=tcp sport=33632 dport=25 pattern: 1 dst 183.83.11.119
+<134>Original Address=192.168.2.253 1 1655996328.152665571 NORDC_MX400_1 flows src=183.126.136.202 dst=229.148.133.202 protocol=tcp sport=33632 dport=25 pattern: 1 dst 229.148.133.202
+<134>Original Address=192.168.2.253 1 1655996328.203282538 NORDC_MX400_1 flows src=109.234.208.0 dst=92.250.60.106 protocol=tcp sport=6580 dport=25 pattern: 1 dst 92.250.60.106
+<134>Original Address=192.168.2.253 1 1655996328.203282538 NORDC_MX400_1 flows src=223.100.224.126 dst=103.51.146.249 protocol=tcp sport=6580 dport=25 pattern: 1 dst 103.51.146.249
+<134>Original Address=192.168.2.253 1 1655996328.567132511 NORDC_MX400_1 flows src=128.127.165.125 dst=187.232.181.32 protocol=tcp sport=13645 dport=25 pattern: 1 dst 187.232.181.32
+<134>Original Address=192.168.2.253 1 1655996328.567132511 NORDC_MX400_1 flows src=6.219.6.157 dst=116.73.8.128 protocol=tcp sport=13645 dport=25 pattern: 1 dst 116.73.8.128
+<134>Original Address=192.168.2.253 1 1655996328.738193573 NORDC_MX400_1 flows src=107.162.230.205 dst=215.39.244.121 protocol=tcp sport=5856 dport=25 pattern: 1 dst 215.39.244.121
+<134>Original Address=192.168.2.253 1 1655996328.738193573 NORDC_MX400_1 flows src=230.185.152.9 dst=145.188.172.132 protocol=tcp sport=5856 dport=25 pattern: 1 dst 145.188.172.132
+<134>Original Address=192.168.2.253 1 1655996328.386690033 NORDC_MX400_1 flows src=113.156.162.7 dst=203.64.252.233 protocol=tcp sport=16001 dport=25 pattern: 1 dst 203.64.252.233
+<134>Original Address=192.168.2.253 1 1655996328.386690033 NORDC_MX400_1 flows src=204.153.145.227 dst=231.3.221.148 protocol=tcp sport=16001 dport=25 pattern: 1 dst 231.3.221.148
+<14>Apr 16 02:53:39 DC1-PA3220-1 1,2023/04/16 02:53:39,016201032964,TRAFFIC,drop,2560,2023/04/16 02:53:39,14.227.3.36,32.166.204.37,0.0.0.0,0.0.0.0,Geo Block Inbound,,,not-applicable,vsys1,Untrust,Untrust,ethernet1/2,,Witfoo Log Forward Only,2023/04/16 02:53:39,0,1,35890,23,0,0,0x0,tcp,deny,60,60,0,1,2023/04/16 02:53:39,0,any,0,5016428754,0x0,China,United States,0,1,0,policy-deny,253,0,0,0,,DC1-PA3220-1,from-policy,,,0,,0,,N/A,0,0,0,0,7ce986cd-09a4-4d62-9f2c-f3f40200a7b6,0,0,,,,,,,,0.0.0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,2023-04-16T02:53:39.750-07:00,,
+<14>Apr 16 02:53:39 DC1-PA3220-1 1,2023/04/16 02:53:39,016201032964,TRAFFIC,drop,2560,2023/04/16 02:53:39,174.135.41.109,237.5.218.131,0.0.0.0,0.0.0.0,Geo Block Inbound,,,not-applicable,vsys1,Untrust,Untrust,ethernet1/2,,Witfoo Log Forward Only,2023/04/16 02:53:39,0,1,35890,23,0,0,0x0,tcp,deny,60,60,0,1,2023/04/16 02:53:40,0,any,0,5016428756,0x0,China,United States,0,1,0,policy-deny,253,0,0,0,,DC1-PA3220-1,from-policy,,,0,,0,,N/A,0,0,0,0,7ce986cd-09a4-4d62-9f2c-f3f40200a7b6,0,0,,,,,,,,0.0.0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,2023-04-16T02:53:39.750-07:00,,
+<14>Apr 16 02:53:39 DC1-PA3220-1 1,2023/04/16 02:53:39,016201032964,TRAFFIC,drop,2560,2023/04/16 02:53:39,157.17.253.91,223.160.123.114,0.0.0.0,0.0.0.0,Geo Block Inbound,,,not-applicable,vsys1,Untrust,Untrust,ethernet1/2,,Witfoo Log Forward Only,2023/04/16 02:53:39,0,1,35890,23,0,0,0x0,tcp,deny,60,60,0,1,2023/04/16 02:53:39,0,any,0,5016428754,0x0,China,United States,0,1,0,policy-deny,253,0,0,0,,DC1-PA3220-1,from-policy,,,0,,0,,N/A,0,0,0,0,7ce986cd-09a4-4d62-9f2c-f3f40200a7b6,0,0,,,,,,,,0.0.0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,2023-04-16T02:53:39.750-07:00,,
+<14>Apr 16 02:53:39 DC1-PA3220-1 1,2023/04/16 02:53:39,016201032964,TRAFFIC,drop,2560,2023/04/16 02:53:39,14.33.133.107,132.98.230.120,0.0.0.0,0.0.0.0,Geo Block Inbound,,,not-applicable,vsys1,Untrust,Untrust,ethernet1/2,,Witfoo Log Forward Only,2023/04/16 02:53:39,0,1,35890,23,0,0,0x0,tcp,deny,60,60,0,1,2023/04/16 02:53:40,0,any,0,5016428756,0x0,China,United States,0,1,0,policy-deny,253,0,0,0,,DC1-PA3220-1,from-policy,,,0,,0,,N/A,0,0,0,0,7ce986cd-09a4-4d62-9f2c-f3f40200a7b6,0,0,,,,,,,,0.0.0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,2023-04-16T02:53:39.750-07:00,,
+<174>Feb 12 2023 06:03:31: %ASA-6-106100: access-list signallb denied udp signallb/215.137.188.170(57367) -> inside/121.44.54.105(3544) hit-cnt 5 300-second interval [0xcd895a67, 0x0]
+<174>Feb 12 2023 06:03:31: %ASA-6-106100: access-list signallb denied udp signallb/30.143.211.147(57367) -> inside/17.48.19.215(3544) hit-cnt 5 300-second interval [0xcd895a67, 0x0]
+<174>Feb 12 2023 06:03:31: %ASA-6-106100: access-list signallb denied udp signallb/215.13.22.79(57367) -> inside/199.62.156.176(3544) hit-cnt 5 300-second interval [0xcd895a67, 0x0]
+<174>Feb 12 2023 06:03:31: %ASA-6-106100: access-list signallb denied udp signallb/94.161.144.165(57367) -> inside/81.79.229.136(3544) hit-cnt 5 300-second interval [0xcd895a67, 0x0]
+<172>Feb 13 2023 02:31:56: %ASA-4-106023: Deny tcp src inside:158.130.59.231/56949 dst outside:141.15.208.219/443 by access-group "inside_access_in" [0x0, 0x0]
+<172>Feb 13 2023 02:31:56: %ASA-4-106023: Deny tcp src inside:87.129.127.5/56949 dst outside:99.50.35.172/443 by access-group "inside_access_in" [0x0, 0x0]
+<172>Feb 13 2023 02:31:56: %ASA-4-106023: Deny tcp src inside:238.170.57.132/56949 dst outside:121.74.231.28/443 by access-group "inside_access_in" [0x0, 0x0]
+<172>Feb 13 2023 02:31:56: %ASA-4-106023: Deny tcp src inside:129.103.152.219/56949 dst outside:10.187.22.130/443 by access-group "inside_access_in" [0x0, 0x0]
+<172>Feb 13 2023 02:31:56: %ASA-4-106023: Deny tcp src inside:109.96.249.80/56949 dst outside:31.44.105.71/443 by access-group "inside_access_in" [0x0, 0x0]
+<172>Feb 13 2023 02:31:56: %ASA-4-106023: Deny tcp src inside:186.159.102.69/56949 dst outside:240.20.48.188/443 by access-group "inside_access_in" [0x0, 0x0]
+<172>Feb 13 2023 02:31:56: %ASA-4-106023: Deny tcp src inside:244.89.177.27/56949 dst outside:9.185.6.83/443 by access-group "inside_access_in" [0x0, 0x0]
+<172>Feb 13 2023 02:31:56: %ASA-4-106023: Deny tcp src inside:62.178.42.160/56949 dst outside:244.4.199.191/443 by access-group "inside_access_in" [0x0, 0x0]
+<132>Feb 12 2023 13:21:16 10.10.124.188 : %ASA-4-106100: access-list acl-global denied tcp outside/165.199.230.220(43803) -> entportal-qa-vip/244.115.24.190(23) hit-cnt 1 first hit [0x7b71e4d1, 0x0]
+<132>Feb 12 2023 13:21:16 10.10.124.188 : %ASA-4-106100: access-list acl-global denied tcp outside/157.239.33.38(43803) -> entportal-qa-vip/101.2.68.87(23) hit-cnt 1 first hit [0x7b71e4d1, 0x0]
+<132>Feb 12 2023 13:21:16 10.10.124.188 : %ASA-4-106100: access-list acl-global denied tcp outside/78.72.254.137(43803) -> entportal-qa-vip/254.110.129.80(23) hit-cnt 1 first hit [0x7b71e4d1, 0x0]
+<132>Feb 12 2023 13:21:16 10.10.124.188 : %ASA-4-106100: access-list acl-global denied tcp outside/150.185.153.79(43803) -> entportal-qa-vip/68.207.46.65(23) hit-cnt 1 first hit [0x7b71e4d1, 0x0]
+<132>Feb 12 2023 13:00:30 10.11.200.67 : %ASA-4-106100: access-list CSM_FW_ACL_ denied tcp Outside/71.90.84.226(14015) -> PUB_DMZ/138.21.207.208(22) hit-cnt 1 first hit [0x6921d058, 0x00000000]
+<132>Feb 12 2023 13:00:30 10.11.200.67 : %ASA-4-106100: access-list CSM_FW_ACL_ denied tcp Outside/131.9.85.43(14015) -> PUB_DMZ/191.189.210.52(22) hit-cnt 1 first hit [0x6921d058, 0x00000000]
+<132>Feb 12 2023 13:00:30 10.11.200.67 : %ASA-4-106100: access-list CSM_FW_ACL_ denied tcp Outside/182.67.171.242(14015) -> PUB_DMZ/215.75.79.189(22) hit-cnt 1 first hit [0x6921d058, 0x00000000]
+<132>Feb 12 2023 13:00:30 10.11.200.67 : %ASA-4-106100: access-list CSM_FW_ACL_ denied tcp Outside/68.48.233.178(14015) -> PUB_DMZ/157.172.24.53(22) hit-cnt 1 first hit [0x6921d058, 0x00000000]
+<132>Feb 12 2023 13:21:10 10.10.124.188 : %ASA-4-106100: access-list acl-global denied tcp outside/71.38.109.212(56693) -> portal-vip/185.216.80.42(5774) hit-cnt 1 first hit [0x7b71e4d1, 0x0]
+<132>Feb 12 2023 13:21:10 10.10.124.188 : %ASA-4-106100: access-list acl-global denied tcp outside/103.87.209.116(56693) -> portal-vip/213.172.45.200(5774) hit-cnt 1 first hit [0x7b71e4d1, 0x0]
+<132>Feb 12 2023 13:21:10 10.10.124.188 : %ASA-4-106100: access-list acl-global denied tcp outside/3.107.64.235(56693) -> portal-vip/86.22.169.16(5774) hit-cnt 1 first hit [0x7b71e4d1, 0x0]
+<132>Feb 12 2023 13:21:10 10.10.124.188 : %ASA-4-106100: access-list acl-global denied tcp outside/15.60.84.221(56693) -> portal-vip/75.219.98.71(5774) hit-cnt 1 first hit [0x7b71e4d1, 0x0]
+<132>Feb 12 2023 13:20:42 10.10.124.188 : %ASA-4-106100: access-list acl-global denied tcp outside/1.10.231.61(46594) -> entportal-qa-vip/99.19.59.214(13443) hit-cnt 1 first hit [0x7b71e4d1, 0x0]
+<132>Feb 12 2023 13:20:42 10.10.124.188 : %ASA-4-106100: access-list acl-global denied tcp outside/142.125.142.132(46594) -> entportal-qa-vip/157.234.146.212(13443) hit-cnt 1 first hit [0x7b71e4d1, 0x0]
+<132>Feb 12 2023 13:20:42 10.10.124.188 : %ASA-4-106100: access-list acl-global denied tcp outside/23.105.236.44(46594) -> entportal-qa-vip/40.6.225.227(13443) hit-cnt 1 first hit [0x7b71e4d1, 0x0]
+<132>Feb 12 2023 13:20:42 10.10.124.188 : %ASA-4-106100: access-list acl-global denied tcp outside/230.236.81.203(46594) -> entportal-qa-vip/38.35.225.129(13443) hit-cnt 1 first hit [0x7b71e4d1, 0x0]
+<132>Feb 12 2023 13:21:55: %ASA-4-106023: Deny tcp src VQE#2-Lab:46.128.33.16/55896 dst outside:106.72.121.32/25000 by access-group "VQE#2-Lab" [0x0, 0x0]
+<132>Feb 12 2023 13:21:55: %ASA-4-106023: Deny tcp src VQE#2-Lab:2.23.119.60/55896 dst outside:155.101.53.98/25000 by access-group "VQE#2-Lab" [0x0, 0x0]
+<132>Feb 12 2023 13:21:55: %ASA-4-106023: Deny tcp src VQE#2-Lab:189.189.140.254/55896 dst outside:14.93.99.183/25000 by access-group "VQE#2-Lab" [0x0, 0x0]
+<132>Feb 12 2023 13:21:55: %ASA-4-106023: Deny tcp src VQE#2-Lab:13.253.52.235/55896 dst outside:77.53.224.176/25000 by access-group "VQE#2-Lab" [0x0, 0x0]
+<132>Feb 12 2023 13:21:47 10.121.224.132 : %ASA-4-106100: access-list acl-global denied tcp inside/194.132.15.94(32158) -> outside/81.48.153.176(443) hit-cnt 1 first hit [0x7b71e4d1, 0x0]
+<132>Feb 12 2023 13:21:47 10.121.224.132 : %ASA-4-106100: access-list acl-global denied tcp inside/92.3.49.16(32158) -> outside/9.52.217.156(443) hit-cnt 1 first hit [0x7b71e4d1, 0x0]
+<132>Feb 12 2023 13:21:47 10.121.224.132 : %ASA-4-106100: access-list acl-global denied tcp inside/67.186.169.156(32158) -> outside/69.173.51.136(443) hit-cnt 1 first hit [0x7b71e4d1, 0x0]
+<132>Feb 12 2023 13:21:47 10.121.224.132 : %ASA-4-106100: access-list acl-global denied tcp inside/37.146.208.234(32158) -> outside/48.230.236.66(443) hit-cnt 1 first hit [0x7b71e4d1, 0x0]
+<188>Feb 12 2023 13:22:47 tismtlinternetfw1 : %ASA-4-106023: Deny icmp src OUTSIDE:210.121.176.234 dst INSIDE:231.40.54.6 (type 11, code 0) by access-group "OUTSIDE_ACL" [0x0, 0x0]
+<188>Feb 12 2023 13:22:47 tismtlinternetfw1 : %ASA-4-106023: Deny icmp src OUTSIDE:170.112.161.76 dst INSIDE:158.253.216.139 (type 11, code 0) by access-group "OUTSIDE_ACL" [0x0, 0x0]
+<188>Feb 12 2023 13:22:47 tismtlinternetfw1 : %ASA-4-106023: Deny icmp src OUTSIDE:52.162.231.12 dst INSIDE:81.172.66.76 (type 11, code 0) by access-group "OUTSIDE_ACL" [0x0, 0x0]
+<188>Feb 12 2023 13:22:47 tismtlinternetfw1 : %ASA-4-106023: Deny icmp src OUTSIDE:181.29.119.158 dst INSIDE:42.72.109.75 (type 11, code 0) by access-group "OUTSIDE_ACL" [0x0, 0x0]
+<188>Feb 12 2023 13:22:47 tismtlinternetfw1 : %ASA-4-106023: Deny icmp src OUTSIDE:0.33.18.22 dst INSIDE:170.217.223.242 (type 11, code 0) by access-group "OUTSIDE_ACL" [0x0, 0x0]
+<188>Feb 12 2023 13:22:47 tismtlinternetfw1 : %ASA-4-106023: Deny icmp src OUTSIDE:86.168.64.136 dst INSIDE:15.126.225.152 (type 11, code 0) by access-group "OUTSIDE_ACL" [0x0, 0x0]
+<188>Feb 12 2023 13:22:47 tismtlinternetfw1 : %ASA-4-106023: Deny icmp src OUTSIDE:97.36.74.207 dst INSIDE:38.193.212.188 (type 11, code 0) by access-group "OUTSIDE_ACL" [0x0, 0x0]
+<188>Feb 12 2023 13:22:47 tismtlinternetfw1 : %ASA-4-106023: Deny icmp src OUTSIDE:16.223.196.122 dst INSIDE:25.207.206.155 (type 11, code 0) by access-group "OUTSIDE_ACL" [0x0, 0x0]
+<134>Original Address=10.11.22.1 1 1670017894.936737630 M22_MX67C_Marietta flows src=105.23.144.109 dst=227.152.162.123 protocol=tcp sport=58677 dport=11211 pattern: 1 all
+<134>Original Address=10.11.22.1 1 1670017894.936737630 M22_MX67C_Marietta flows src=226.98.15.31 dst=4.52.115.36 protocol=tcp sport=58677 dport=11211 pattern: 1 all
+<134>Original Address=10.11.22.1 1 1670017894.936737630 M22_MX67C_Marietta flows src=164.103.207.252 dst=0.40.225.123 protocol=tcp sport=58677 dport=11211 pattern: 1 all
+<134>Original Address=10.11.22.1 1 1670017894.936737630 M22_MX67C_Marietta flows src=42.62.146.165 dst=67.158.20.160 protocol=tcp sport=58677 dport=11211 pattern: 1 all
+<164>Feb 01 2023 07:14:56: %ASA-4-106023: Deny tcp src outside:107.220.246.249/44858 dst dmz-1:66.155.240.146/10324 by access-group "outside_access_in" [0x0, 0x0]
+<164>Feb 01 2023 07:14:56: %ASA-4-106023: Deny tcp src outside:13.225.139.242/44858 dst dmz-1:165.236.132.176/10324 by access-group "outside_access_in" [0x0, 0x0]
+<164>Feb 01 2023 07:14:56: %ASA-4-106023: Deny tcp src outside:166.185.80.55/44858 dst dmz-1:94.224.178.33/10324 by access-group "outside_access_in" [0x0, 0x0]
+<164>Feb 01 2023 07:14:56: %ASA-4-106023: Deny tcp src outside:63.164.7.162/44858 dst dmz-1:79.197.220.94/10324 by access-group "outside_access_in" [0x0, 0x0]
+<164>Feb 01 2023 07:15:00: %ASA-4-106023: Deny tcp src outside:254.34.154.211/54154 dst dmz-1:155.250.232.254/7778 by access-group "outside_access_in" [0x0, 0x0]
+<164>Feb 01 2023 07:15:00: %ASA-4-106023: Deny tcp src outside:112.219.117.89/54154 dst dmz-1:86.62.66.132/7778 by access-group "outside_access_in" [0x0, 0x0]
+<164>Feb 01 2023 07:14:59: %ASA-4-106023: Deny tcp src outside:75.32.77.168/60237 dst dmz-1:194.215.229.23/23 by access-group "outside_access_in" [0x0, 0x0]
+<164>Feb 01 2023 07:14:59: %ASA-4-106023: Deny tcp src outside:26.66.23.28/60237 dst dmz-1:221.99.222.130/23 by access-group "outside_access_in" [0x0, 0x0]
+<134>Original Address=192.168.2.253 1 1659365261.120528559 NORDC_MX400_1 flows src=17.212.235.179 dst=58.216.0.110 protocol=tcp sport=65504 dport=25 pattern: 1 dst 58.216.0.110
+<134>Original Address=192.168.2.253 1 1659365261.120528559 NORDC_MX400_1 flows src=51.64.255.207 dst=20.149.137.179 protocol=tcp sport=65504 dport=25 pattern: 1 dst 20.149.137.179
+<134>Original Address=192.168.2.253 1 1659365260.455745303 NORDC_MX400_1 flows src=118.64.2.183 dst=182.159.146.45 protocol=tcp sport=6376 dport=25 pattern: 1 dst 182.159.146.45
+<134>Original Address=192.168.2.253 1 1659365260.455745303 NORDC_MX400_1 flows src=77.214.154.170 dst=11.136.102.161 protocol=tcp sport=6376 dport=25 pattern: 1 dst 11.136.102.161
+<134>Original Address=192.168.2.253 1 1659365261.018650621 NORDC_MX400_1 flows src=170.47.134.168 dst=5.9.92.229 protocol=tcp sport=52385 dport=25 pattern: 1 dst 5.9.92.229
+<134>Original Address=192.168.2.253 1 1659365261.018650621 NORDC_MX400_1 flows src=218.63.61.133 dst=163.191.7.129 protocol=tcp sport=52385 dport=25 pattern: 1 dst 163.191.7.129
+<134>Original Address=192.168.2.253 1 1659365261.089820612 NORDC_MX400_1 flows src=115.64.220.224 dst=35.107.60.23 protocol=tcp sport=6092 dport=25 pattern: 1 dst 35.107.60.23
+<134>Original Address=192.168.2.253 1 1659365261.089820612 NORDC_MX400_1 flows src=139.94.70.72 dst=18.63.228.190 protocol=tcp sport=6092 dport=25 pattern: 1 dst 18.63.228.190
+<134>Original Address=192.168.2.253 1 1659365261.120528559 NORDC_MX400_1 flows src=212.166.120.55 dst=22.10.54.83 protocol=tcp sport=65504 dport=25 pattern: 1 dst 22.10.54.83
+<134>Original Address=192.168.2.253 1 1659365261.120528559 NORDC_MX400_1 flows src=158.116.75.155 dst=240.132.126.228 protocol=tcp sport=65504 dport=25 pattern: 1 dst 240.132.126.228
+<134>Original Address=192.168.2.253 1 1659361955.807886735 NORDC_MX400_1 flows src=181.127.165.51 dst=235.7.183.24 protocol=tcp sport=50272 dport=25 pattern: 1 dst 235.7.183.24
+<134>Original Address=192.168.2.253 1 1659361955.807886735 NORDC_MX400_1 flows src=18.254.172.253 dst=135.4.109.27 protocol=tcp sport=50272 dport=25 pattern: 1 dst 135.4.109.27
+<134>Original Address=192.168.2.253 1 1659361955.807886735 NORDC_MX400_1 flows src=111.116.133.213 dst=2.222.158.6 protocol=tcp sport=50272 dport=25 pattern: 1 dst 2.222.158.6
+<134>Original Address=192.168.2.253 1 1659361955.807886735 NORDC_MX400_1 flows src=243.19.168.27 dst=65.14.62.235 protocol=tcp sport=50272 dport=25 pattern: 1 dst 65.14.62.235
+<134>Original Address=192.168.2.253 1 1659361956.341677521 NORDC_MX400_1 flows src=85.42.234.41 dst=246.1.78.212 protocol=tcp sport=38177 dport=25 pattern: 1 dst 246.1.78.212
+<134>Original Address=192.168.2.253 1 1659361956.341677521 NORDC_MX400_1 flows src=58.124.239.91 dst=10.27.139.72 protocol=tcp sport=38177 dport=25 pattern: 1 dst 10.27.139.72
+<134>Original Address=192.168.2.253 1 1659361956.341688219 NORDC_MX400_1 flows src=103.154.178.101 dst=75.179.16.16 protocol=tcp sport=46688 dport=25 pattern: 1 dst 75.179.16.16
+<134>Original Address=192.168.2.253 1 1659361956.341688219 NORDC_MX400_1 flows src=47.194.162.97 dst=173.196.104.213 protocol=tcp sport=46688 dport=25 pattern: 1 dst 173.196.104.213
