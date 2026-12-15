@@ -1,0 +1,9 @@
+[2026-12-14T21:30:11.004Z] INFO  server: Connected cache redis://:r3d1sCachePass99@10.42.0.18:6379/0
+[2026-12-14T21:30:11.219Z] DEBUG request: Incoming webhook payload {"id":"req_9182","userEmail":"marcus.lee@example.com","clientIp":"2001:db8::42","api_key":"svc_key_449911aabbcc"}
+[2026-12-14T21:30:11.450Z] ERROR payment-worker: Upstream timeout calling https://storage.example.com/upload?X-Amz-Signature=9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d&expires=3600
+Cookie: sid=sess_998877665544; csrf=tok_1122334455
+X-API-Key: gw_internal_secret_987654
+Error: Request failed with status 502
+    at processPayment (/srv/app/src/workers/paymentWorker.ts:78:15)
+    at async QueueConsumer.handle (/srv/app/src/queue/consumer.ts:31:9)
+[2026-12-14T21:30:11.501Z] WARN  payment-worker: Re-queuing event for marcus.lee@example.com from 10.42.0.18 (diagnostics: https://docs.example.com/errors/gateway-502)

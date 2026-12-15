@@ -1,0 +1,10 @@
+2026-12-14T21:14:08.412Z INFO  [main] com.example.billing.BillingApplication - Starting BillingApplication using Java 21
+2026-12-14T21:14:09.104Z DEBUG [main] com.zaxxer.hikari.HikariConfig - Configuring datasource url=postgresql://billing_rw:PgTr4c3_9821@10.24.18.9:5432/orders_prod?sslmode=require
+2026-12-14T21:14:09.887Z WARN  [http-nio-8080-exec-4] com.example.auth.JwtFilter - Token verification failed for request 550e8400-e29b-41d4-a716-446655440000 from 10.24.18.14
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfODQyMSIsImVtYWlsIjoib2xpdmlhLmNoZW5AZXhhbXBsZS5vcmcifQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+2026-12-14T21:14:10.012Z ERROR [http-nio-8080-exec-4] com.example.service.OrderController - Failed to notify ops.alerts@example.org for host 10.24.18.9 (retry from 10.24.18.14)
+org.springframework.web.client.HttpClientErrorException$Unauthorized: 401 Unauthorized on POST https://api.example.com/v1/webhooks?token=whk_live_98xK2mP7zQ4nR1vT&tab=events
+	at com.example.service.OrderController.dispatchWebhook(OrderController.java:142)
+	at com.example.service.OrderController.createOrder(OrderController.java:89)
+Caused by: java.lang.IllegalStateException: Missing fallback AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE customSecret=9fK2mP7xQ4zL8nR1vT5wY3cB8z
+2026-12-14T21:14:10.095Z INFO  [http-nio-8080-exec-4] com.example.audit.SessionTrace - Retrying token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfODQyMSIsImVtYWlsIjoib2xpdmlhLmNoZW5AZXhhbXBsZS5vcmcifQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c against 127.0.0.1
